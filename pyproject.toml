@@ -1,0 +1,28 @@
+[project]
+name = "rat-mvp"
+version = "0.1.0"
+description = "RAT MVP built with docling, semchunk, and lancedb"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "docling>=2.30.0",
+    "lancedb>=0.21.2",
+    "openai>=2.0.0",
+    "python-dotenv>=1.1.0",
+    "semchunk>=3.2.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rat_mvp"]
+
+[project.scripts]
+rat = "rat_mvp.cli:main"
